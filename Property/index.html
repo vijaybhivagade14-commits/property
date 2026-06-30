@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PropertyBhandar — India's #1 Premium Property Portal | प्रॉपर्टी भंडार</title>
+    <meta name="description"
+        content="Find your dream home with PropertyBhandar. Explore 10,000+ verified properties, top builders, EMI calculator, virtual tours and more across India. अपना सपनों का घर खोजें।">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- = NAVBAR = -->
+    <header class="navbar" id="navbar">
+        <a href="#" class="nav-brand">
+            <div class="logo-icon">PB</div>
+            <h1 data-en="Property" data-hi="प्रॉपर्टी">Property<span data-en="Bhandar" data-hi="भंडार">Bhandar</span>
+            </h1>
+        </a>
+
+        <nav class="nav-menu" id="nav-menu">
+            <a href="#hero" class="active" data-en="Home" data-hi="होम">Home</a>
+            <a href="property-details.html" data-en="Properties" data-hi="प्रॉपर्टी">Properties</a>
+            <a href="#builders" data-en="Builders" data-hi="बिल्डर्स">Builders</a>
+            <a href="#emi" data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</a>
+            <a href="#cities" data-en="Cities" data-hi="शहर">Cities</a>
+            <a href="#" data-en="Post Property" data-hi="प्रॉपर्टी पोस्ट करें">Post Property <span class="nav-badge"
+                    data-en="FREE" data-hi="मुफ़्त">FREE</span></a>
+        </nav>
+
+        <div class="nav-actions">
+            <button class="lang-toggle-btn" id="lang-toggle" title="Switch Language">
+                <span class="lang-icon">🌐</span>
+                <span id="lang-label">हिंदी</span>
+            </button>
+            <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Dark/Light Mode">
+                <i class="fas fa-moon"></i>
+            </button>
+            <a href="#" class="nav-login-btn" data-en="Login / Signup" data-hi="लॉगिन / साइन अप">
+                <i class="fas fa-user-circle"></i> Login / Signup
+            </a>
+        </div>
+
+        <div class="hamburger" id="hamburger">
+            <span></span><span></span><span></span>
+        </div>
+    </header>
+
+    <div class="mobile-overlay" id="mobile-overlay"></div>
+
+    <!-- = HERO SECTION = -->
+    <section class="hero-section" id="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-floating-shapes">
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+            <div class="floating-shape"></div>
+        </div>
+
+        <div class="hero-content">
+            <div class="hero-tag">
+                <i class="fas fa-sparkles"></i>
+                <span data-en="India's Most Trusted Property Platform"
+                    data-hi="भारत का सबसे भरोसेमंद प्रॉपर्टी प्लेटफ़ॉर्म">India's Most Trusted Property Platform</span>
+            </div>
+
+            <h1 class="hero-title">
+                <span data-en="Find Your" data-hi="अपना">Find Your</span>
+                <span class="highlight" data-en=" Dream Home" data-hi=" सपनों का घर खोजें"> Dream Home</span><br>
+                <span data-en="With Confidence" data-hi="विश्वास के साथ">With Confidence</span>
+            </h1>
+
+            <p class="hero-subtitle"
+                data-en="Explore 10,000+ verified properties across 50+ cities. Real data, real brokers, real results."
+                data-hi="50+ शहरों में 10,000+ सत्यापित प्रॉपर्टी खोजें। असली डेटा, असली ब्रोकर, असली परिणाम।">Explore
+                10,000+ verified properties across 50+ cities. Real data, real brokers, real results.</p>
+
+            <!-- Search Widget -->
+            <div class="search-widget" id="search-widget">
+                <div class="widget-tabs">
+                    <button class="tab-btn active" data-tab="buy" data-en="Buy" data-hi="खरीदें">Buy</button>
+                    <button class="tab-btn" data-tab="rent" data-en="Rent" data-hi="किराया">Rent</button>
+                    <button class="tab-btn" data-tab="commercial" data-en="Commercial"
+                        data-hi="व्यावसायिक">Commercial</button>
+                    <button class="tab-btn" data-tab="projects" data-en="New Projects" data-hi="नई परियोजनाएं">New
+                        Projects</button>
+                </div>
+
+                <div class="search-panel">
+                    <div class="search-row-primary">
+                        <div class="toggle-group">
+                            <button class="toggle-btn active" data-value="buy" data-en="Buy"
+                                data-hi="खरीदें">Buy</button>
+                            <button class="toggle-btn" data-value="rent" data-en="Rent" data-hi="किराया">Rent</button>
+                        </div>
+
+                        <div class="search-input-group">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <input type="text" id="location-input"
+                                data-placeholder-en="Search by city, locality or project..."
+                                data-placeholder-hi="शहर, इलाके या प्रोजेक्ट से खोजें..."
+                                placeholder="Search by city, locality or project...">
+                        </div>
+
+                        <button class="btn-search-primary" id="search-btn">
+                            <i class="fas fa-search"></i>
+                            <span data-en="Search" data-hi="खोजें">Search</span>
+                        </button>
+                    </div>
+
+                    <div class="search-row-filters">
+                        <div class="filter-select">
+                            <select id="filter-type">
+                                <option data-en="Property Type" data-hi="प्रॉपर्टी का प्रकार">Property Type</option>
+                                <option data-en="Apartment" data-hi="अपार्टमेंट">Apartment</option>
+                                <option data-en="Villa" data-hi="विला">Villa</option>
+                                <option data-en="Plot" data-hi="प्लॉट">Plot</option>
+                                <option data-en="Penthouse" data-hi="पेंटहाउस">Penthouse</option>
+                                <option data-en="Farmhouse" data-hi="फार्महाउस">Farmhouse</option>
+                            </select>
+                        </div>
+                        <div class="filter-select">
+                            <select id="filter-bhk">
+                                <option data-en="BHK Type" data-hi="BHK प्रकार">BHK Type</option>
+                                <option data-en="1 BHK" data-hi="1 BHK">1 BHK</option>
+                                <option data-en="2 BHK" data-hi="2 BHK">2 BHK</option>
+                                <option data-en="3 BHK" data-hi="3 BHK">3 BHK</option>
+                                <option data-en="4+ BHK" data-hi="4+ BHK">4+ BHK</option>
+                            </select>
+                        </div>
+                        <div class="filter-select">
+                            <select id="filter-budget">
+                                <option data-en="Budget (INR)" data-hi="बजट (₹)">Budget (INR)</option>
+                                <option data-en="Up to ₹30 Lacs" data-hi="₹30 लाख तक">Up to ₹30 Lacs</option>
+                                <option data-en="₹30 - 60 Lacs" data-hi="₹30 - 60 लाख">₹30 - 60 Lacs</option>
+                                <option data-en="₹60 Lacs - 1 Cr" data-hi="₹60 लाख - 1 करोड़">₹60 Lacs - 1 Cr</option>
+                                <option data-en="₹1 - 3 Cr" data-hi="₹1 - 3 करोड़">₹1 - 3 Cr</option>
+                                <option data-en="₹3 Cr+" data-hi="₹3 करोड़+">₹3 Cr+</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- = STATS SECTION = -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-bar reveal">
+                <div class="stat-item">
+                    <div class="stat-icon green"><i class="fas fa-building"></i></div>
+                    <span class="stat-number" data-target="10000">0</span>
+                    <span class="stat-label" data-en="Properties Listed" data-hi="सूचीबद्ध प्रॉपर्टी">Properties
+                        Listed</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon maroon"><i class="fas fa-hard-hat"></i></div>
+                    <span class="stat-number" data-target="500">0</span>
+                    <span class="stat-label" data-en="Verified Builders" data-hi="सत्यापित बिल्डर्स">Verified
+                        Builders</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon gold"><i class="fas fa-city"></i></div>
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label" data-en="Cities Covered" data-hi="शहर कवर किए">Cities Covered</span>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-icon green"><i class="fas fa-smile-beam"></i></div>
+                    <span class="stat-number" data-target="15000">0</span>
+                    <span class="stat-label" data-en="Happy Customers" data-hi="खुश ग्राहक">Happy Customers</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- = FEATURED PROPERTIES = -->
+    <section class="featured-section" id="featured">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-fire"></i>
+                    <span data-en="TRENDING NOW" data-hi="अभी ट्रेंडिंग">TRENDING NOW</span>
+                </div>
+                <h2 data-en="Featured Properties" data-hi="विशेष प्रॉपर्टीज">Featured Properties</h2>
+                <p data-en="Handpicked premium properties for you" data-hi="आपके लिए चुनी हुई प्रीमियम प्रॉपर्टीज">
+                    Handpicked premium properties for you</p>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs reveal">
+                <button class="filter-tab active" data-filter="all" data-en="All" data-hi="सभी">All</button>
+                <button class="filter-tab" data-filter="apartment" data-en="Apartments"
+                    data-hi="अपार्टमेंट">Apartments</button>
+                <button class="filter-tab" data-filter="villa" data-en="Villas" data-hi="विला">Villas</button>
+                <button class="filter-tab" data-filter="plot" data-en="Plots" data-hi="प्लॉट">Plots</button>
+                <button class="filter-tab" data-filter="commercial" data-en="Commercial"
+                    data-hi="व्यावसायिक">Commercial</button>
+            </div>
+
+            <!-- Property Cards Grid -->
+            <div class="properties-grid" id="properties-grid">
+
+                <!-- Property Card 1 -->
+                <div class="property-card reveal" data-type="apartment">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Luxury Apartment" loading="lazy">
+                        <span class="property-badge featured" data-en="Featured" data-hi="विशेष">Featured</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 1.25 Cr <small data--en="onwards"
+                                data-hi="से शुरू">onwards</small></div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Godrej Evergreen Square" data-hi="गोदरेज एवरग्रीन स्क्वायर">
+                            Godrej Evergreen Square</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span
+                                data-en="Hinjewadi Phase 3, Pune" data-hi="हिंजवाडी फेज 3, पुणे">Hinjewadi Phase 3,
+                                Pune</span></p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-bed"></i> <span data-en="3 BHK"
+                                    data-hi="3 BHK">3 BHK</span></span>
+                            <span class="prop-feature"><i class="fas fa-bath"></i> <span data-en="2 Bath"
+                                    data-hi="2 बाथ">2 Bath</span></span>
+                            <span class="prop-feature"><i class="fas fa-ruler-combined"></i> 1450 sq.ft</span>
+                            <span class="prop-feature vastu-score"><i class="fas fa-compass"></i> <span
+                                    data-en="Vastu 95%" data-hi="वास्तु 95%">Vastu 95%</span></span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Godrej Evergreen Square" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 2 -->
+                <div class="property-card reveal" data-type="villa">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Premium Villa" loading="lazy">
+                        <span class="property-badge premium" data-en="Premium" data-hi="प्रीमियम">Premium</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 2.8 Cr</div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Skyline Premium Villas" data-hi="स्काइलाइन प्रीमियम विला">
+                            Skyline Premium Villas</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span data-en="Besa, Nagpur"
+                                data-hi="बेसा, नागपुर">Besa, Nagpur</span></p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-bed"></i> <span data-en="4 BHK"
+                                    data-hi="4 BHK">4 BHK</span></span>
+                            <span class="prop-feature"><i class="fas fa-bath"></i> <span data-en="3 Bath"
+                                    data-hi="3 बाथ">3 Bath</span></span>
+                            <span class="prop-feature"><i class="fas fa-ruler-combined"></i> 3200 sq.ft</span>
+                            <span class="prop-feature vastu-score"><i class="fas fa-compass"></i> <span
+                                    data-en="Vastu 88%" data-hi="वास्तु 88%">Vastu 88%</span></span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Skyline Premium Villas" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 3 -->
+                <div class="property-card reveal" data-type="apartment">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Modern Apartment" loading="lazy">
+                        <span class="property-badge new" data-en="New Launch" data-hi="नई लॉन्च">New Launch</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 89 Lacs</div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Altura Heights Tower B" data-hi="अल्तुरा हाइट्स टॉवर B">
+                            Altura Heights Tower B</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span
+                                data-en="Dharampeth, Nagpur" data-hi="धरमपेठ, नागपुर">Dharampeth, Nagpur</span></p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-bed"></i> <span data-en="2 BHK"
+                                    data-hi="2 BHK">2 BHK</span></span>
+                            <span class="prop-feature"><i class="fas fa-bath"></i> <span data-en="2 Bath"
+                                    data-hi="2 बाथ">2 Bath</span></span>
+                            <span class="prop-feature"><i class="fas fa-ruler-combined"></i> 1100 sq.ft</span>
+                            <span class="prop-feature vastu-score average"><i class="fas fa-compass"></i> <span
+                                    data-en="Vastu 70%" data-hi="वास्तु 70%">Vastu 70%</span></span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Altura Heights Tower B" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 4 -->
+                <div class="property-card reveal" data-type="plot">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Premium Plot" loading="lazy">
+                        <span class="property-badge featured" data-en="Hot Deal" data-hi="बढ़िया सौदा">Hot Deal</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 45 Lacs</div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Green Valley Plots" data-hi="ग्रीन वैली प्लॉट">Green Valley
+                            Plots</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span
+                                data-en="Wardha Road, Nagpur" data-hi="वर्धा रोड, नागपुर">Wardha Road, Nagpur</span></p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-expand-arrows-alt"></i> 2000 sq.ft</span>
+                            <span class="prop-feature"><i class="fas fa-road"></i> <span data-en="30ft Road"
+                                    data-hi="30ft सड़क">30ft Road</span></span>
+                            <span class="prop-feature"><i class="fas fa-check-circle"></i> <span data-en="RERA"
+                                    data-hi="रेरा">RERA</span></span>
+                            <span class="prop-feature vastu-score"><i class="fas fa-compass"></i> <span
+                                    data-en="Vastu 100%" data-hi="वास्तु 100%">Vastu 100%</span></span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Green Valley Plots" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 5 -->
+                <div class="property-card reveal" data-type="commercial">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Commercial Space" loading="lazy">
+                        <span class="property-badge premium" data-en="Premium" data-hi="प्रीमियम">Premium</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 1.5 Cr</div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Stax Business Tower" data-hi="स्टैक्स बिज़नेस टॉवर">Stax
+                            Business Tower</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span
+                                data-en="Civil Lines, Nagpur" data-hi="सिविल लाइन्स, नागपुर">Civil Lines, Nagpur</span>
+                        </p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-door-open"></i> <span data-en="Office"
+                                    data-hi="ऑफिस">Office</span></span>
+                            <span class="prop-feature"><i class="fas fa-ruler-combined"></i> 2500 sq.ft</span>
+                            <span class="prop-feature"><i class="fas fa-parking"></i> <span data-en="Parking"
+                                    data-hi="पार्किंग">Parking</span></span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Stax Business Tower" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property Card 6 -->
+                <div class="property-card reveal" data-type="villa">
+                    <div class="property-img-wrap">
+                        <img src="images/prop.png" alt="Luxury Villa" loading="lazy">
+                        <span class="property-badge new" data-en="New Launch" data-hi="नई लॉन्च">New Launch</span>
+                        <button class="property-wishlist" aria-label="Add to wishlist"><i
+                                class="far fa-heart"></i></button>
+                        <div class="property-price-tag">₹ 3.5 Cr</div>
+                    </div>
+                    <div class="property-body">
+                        <h3 class="property-title" data-en="Palace Grand Residences" data-hi="पैलेस ग्रैंड रेसीडेंसेस">
+                            Palace Grand Residences</h3>
+                        <p class="property-location"><i class="fas fa-map-marker-alt"></i> <span
+                                data-en="Koregaon Park, Pune" data-hi="कोरेगांव पार्क, पुणे">Koregaon Park, Pune</span>
+                        </p>
+                        <div class="property-features">
+                            <span class="prop-feature"><i class="fas fa-bed"></i> <span data-en="5 BHK"
+                                    data-hi="5 BHK">5 BHK</span></span>
+                            <span class="prop-feature"><i class="fas fa-bath"></i> <span data-en="4 Bath"
+                                    data-hi="4 बाथ">4 Bath</span></span>
+                            <span class="prop-feature"><i class="fas fa-ruler-combined"></i> 4500 sq.ft</span>
+                        </div>
+                        <div class="property-footer">
+                            <button class="btn-details" data-en="View Details" data-hi="विवरण देखें">View
+                                Details</button>
+                            <button class="btn-compare" data-property="Palace Grand Residences" data-en="Compare"
+                                data-hi="तुलना करें">Compare</button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!--  TOP BUILDERS  -->
+    <section class="builders-section" id="builders">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-crown"></i>
+                    <span data-en="TRUSTED PARTNERS" data-hi="विश्वसनीय साझेदार">TRUSTED PARTNERS</span>
+                </div>
+                <h2 data-en="Top Builders in India" data-hi="भारत के शीर्ष बिल्डर्स">Top Builders in India</h2>
+                <p data-en="Work with India's most reputed developers"
+                    data-hi="भारत के सबसे प्रतिष्ठित डेवलपर्स के साथ काम करें">Work with India's most reputed developers
+                </p>
+            </div>
+
+            <div class="builders-scroll-wrap">
+                <button class="scroll-arrow left" id="builders-scroll-left"><i class="fas fa-chevron-left"></i></button>
+
+                <div class="builders-track" id="builders-track">
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-building"></i></div>
+                        <h3>Godrej Properties</h3>
+                        <p class="builder-projects-count" data-en="120+ Projects" data-hi="120+ प्रोजेक्ट">120+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><span>4.5</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-city"></i></div>
+                        <h3>DLF Limited</h3>
+                        <p class="builder-projects-count" data-en="200+ Projects" data-hi="200+ प्रोजेक्ट">200+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><span>4.8</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-landmark"></i></div>
+                        <h3>Lodha Group</h3>
+                        <p class="builder-projects-count" data-en="80+ Projects" data-hi="80+ प्रोजेक्ट">80+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="far fa-star"></i><span>4.2</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-home"></i></div>
+                        <h3>Prestige Group</h3>
+                        <p class="builder-projects-count" data-en="150+ Projects" data-hi="150+ प्रोजेक्ट">150+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><span>4.6</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-hotel"></i></div>
+                        <h3>Sobha Developers</h3>
+                        <p class="builder-projects-count" data-en="90+ Projects" data-hi="90+ प्रोजेक्ट">90+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><span>4.9</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                    <div class="builder-card reveal">
+                        <div class="builder-avatar"><i class="fas fa-gopuram"></i></div>
+                        <h3>Tata Housing</h3>
+                        <p class="builder-projects-count" data-en="60+ Projects" data-hi="60+ प्रोजेक्ट">60+ Projects
+                        </p>
+                        <div class="builder-rating"><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star-half-alt"></i><span>4.7</span></div>
+                        <button class="btn-view-builder" data-en="View Projects" data-hi="प्रोजेक्ट देखें">View
+                            Projects</button>
+                    </div>
+                </div>
+
+                <button class="scroll-arrow right" id="builders-scroll-right"><i
+                        class="fas fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- EMI CALCULATOR  -->
+    <section class="emi-section" id="emi">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-calculator"></i>
+                    <span data-en="FINANCIAL TOOLS" data-hi="वित्तीय उपकरण">FINANCIAL TOOLS</span>
+                </div>
+                <h2 data-en="EMI Calculator" data-hi="EMI कैलकुलेटर">EMI Calculator</h2>
+                <p data-en="Plan your home loan with our smart calculator"
+                    data-hi="हमारे स्मार्ट कैलकुलेटर से अपने होम लोन की योजना बनाएं">Plan your home loan with our smart
+                    calculator</p>
+            </div>
+
+            <div class="emi-grid reveal">
+                <!-- Left: Form -->
+                <div class="emi-form">
+                    <div class="emi-slider-group">
+                        <label>
+                            <span data-en="Loan Amount" data-hi="ऋण राशि">Loan Amount</span>
+                            <span id="loan-amount-display">₹ 50,00,000</span>
+                        </label>
+                        <input type="range" class="emi-slider" id="loan-amount" min="500000" max="50000000"
+                            value="5000000" step="100000">
+                    </div>
+                    <div class="emi-slider-group">
+                        <label>
+                            <span data-en="Interest Rate (% p.a.)" data-hi="ब्याज दर (% प्रति वर्ष)">Interest Rate (%
+                                p.a.)</span>
+                            <span id="interest-rate-display">8.5%</span>
+                        </label>
+                        <input type="range" class="emi-slider" id="interest-rate" min="5" max="20" value="8.5"
+                            step="0.1">
+                    </div>
+                    <div class="emi-slider-group">
+                        <label>
+                            <span data-en="Loan Tenure (Years)" data-hi="ऋण अवधि (वर्ष)">Loan Tenure (Years)</span>
+                            <span id="loan-tenure-display">20 Years</span>
+                        </label>
+                        <input type="range" class="emi-slider" id="loan-tenure" min="1" max="30" value="20" step="1">
+                    </div>
+                </div>
+
+                <!-- Right: Result Card -->
+                <div class="emi-result-card">
+                    <p class="emi-result-label" data-en="Your Monthly EMI" data-hi="आपकी मासिक EMI">Your Monthly EMI</p>
+                    <div class="emi-result-amount" id="emi-result">₹ 43,391</div>
+
+                    <div class="emi-chart" id="emi-chart">
+                        <div class="emi-chart-inner">
+                            <span data-en="Total" data-hi="कुल">Total</span>
+                            <strong id="emi-total">₹ 1.04 Cr</strong>
+                        </div>
+                    </div>
+
+                    <div class="emi-legend">
+                        <div class="legend-item">
+                            <div class="legend-dot principal"></div>
+                            <span data-en="Principal" data-hi="मूलधन">Principal</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-dot interest"></div>
+                            <span data-en="Interest" data-hi="ब्याज">Interest</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  SMART INSIGHTS & TOOLS  -->
+    <section class="insights-section" id="insights">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-chart-line"></i>
+                    <span data-en="DATA DRIVEN" data-hi="डेटा आधारित">DATA DRIVEN</span>
+                </div>
+                <h2 data-en="Smart Insights & Tools" data-hi="स्मार्ट इनसाइट्स और टूल्स">Smart Insights & Tools</h2>
+                <p data-en="Make informed decisions with our advanced property tools"
+                    data-hi="हमारे उन्नत प्रॉपर्टी टूल्स के साथ सही निर्णय लें">Make informed decisions with our
+                    advanced property tools</p>
+            </div>
+
+            <div class="insights-grid reveal">
+                <!-- Left: Price Trend Graph -->
+                <div class="insight-card">
+                    <div class="insight-header">
+                        <div>
+                            <h3 data-en="Price Trends" data-hi="कीमतों का रुझान">Price Trends</h3>
+                            <p data-en="Avg price per sq.ft over 5 years"
+                                data-hi="पिछले 5 वर्षों में प्रति वर्ग फुट औसत मूल्य">Avg price per sq.ft over 5 years
+                            </p>
+                        </div>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-city="Pune" data-en="Pune"
+                                data-hi="पुणे">Pune</button>
+                            <button class="chart-tab" data-city="Nagpur" data-en="Nagpur"
+                                data-hi="नागपुर">Nagpur</button>
+                            <button class="chart-tab" data-city="Mumbai" data-en="Mumbai"
+                                data-hi="मुंबई">Mumbai</button>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceTrendChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Right: Commute Time Calculator -->
+                <div class="insight-card commute-card">
+                    <div class="insight-header">
+                        <h3 data-en="Commute Calculator" data-hi="यात्रा समय कैलकुलेटर">Commute Calculator</h3>
+                        <p data-en="Check travel time to your daily destinations"
+                            data-hi="अपने रोज़ाना के गंतव्य तक यात्रा का समय चेक करें">Check travel time to your daily
+                            destinations</p>
+                    </div>
+
+                    <div class="commute-form">
+                        <div class="input-group">
+                            <i class="fas fa-home"></i>
+                            <input type="text" id="commute-from" placeholder="Enter Property Location"
+                                data-placeholder-en="Enter Property Location"
+                                data-placeholder-hi="प्रॉपर्टी का स्थान दर्ज करें">
+                        </div>
+                        <div class="input-line"></div>
+                        <div class="input-group">
+                            <i class="fas fa-briefcase"></i>
+                            <input type="text" id="commute-to" placeholder="Enter Office / School Location"
+                                data-placeholder-en="Enter Office / School Location"
+                                data-placeholder-hi="कार्यालय / स्कूल का स्थान दर्ज करें">
+                        </div>
+                        <button class="btn-calculate" id="btn-calc-commute" data-en="Calculate Travel Time"
+                            data-hi="यात्रा का समय निकालें">Calculate Travel Time</button>
+                    </div>
+
+                    <div class="commute-result" id="commute-result" style="display: none;">
+                        <h4 data-en="Estimated Commute" data-hi="अनुमानित यात्रा">Estimated Commute</h4>
+                        <div class="commute-stats">
+                            <div class="commute-stat">
+                                <i class="fas fa-car"></i>
+                                <div class="commute-stat-val" id="commute-car-time">--</div>
+                                <span data-en="By Car" data-hi="कार द्वारा">By Car</span>
+                            </div>
+                            <div class="commute-stat">
+                                <i class="fas fa-subway"></i>
+                                <div class="commute-stat-val" id="commute-transit-time">--</div>
+                                <span data-en="Public Transit" data-hi="पब्लिक ट्रांसपोर्ट">Public Transit</span>
+                            </div>
+                            <div class="commute-stat">
+                                <i class="fas fa-route"></i>
+                                <div class="commute-stat-val" id="commute-distance">--</div>
+                                <span data-en="Distance" data-hi="दूरी">Distance</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  VIRTUAL TOUR  -->
+    <section class="virtual-tour-section reveal">
+        <div class="container">
+            <div class="tour-content">
+                <div class="tour-video-wrap">
+                    <img src="images/prop.png" alt="Virtual Tour Preview" loading="lazy">
+                    <div class="play-btn-overlay">
+                        <div class="play-icon"><i class="fas fa-play"></i></div>
+                    </div>
+                </div>
+                <div class="tour-info">
+                    <div class="section-tag">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span data-en="VIRTUAL EXPERIENCE" data-hi="वर्चुअल अनुभव">VIRTUAL EXPERIENCE</span>
+                    </div>
+                    <h2 data-en="Experience Properties Through Virtual Tours"
+                        data-hi="वर्चुअल टूर के माध्यम से प्रॉपर्टी का अनुभव करें">Experience Properties Through Virtual
+                        Tours</h2>
+                    <p data-en="Walk through your dream property from the comfort of your home. Our 360° virtual tours bring properties to life."
+                        data-hi="अपने घर बैठे अपनी सपनों की प्रॉपर्टी में घूमें। हमारे 360° वर्चुअल टूर प्रॉपर्टीज को जीवंत बनाते हैं।">
+                        Walk through your dream property from the comfort of your home. Our 360° virtual tours bring
+                        properties to life.</p>
+                    <div class="tour-features-list">
+                        <div class="tour-feature-item">
+                            <i class="fas fa-check"></i>
+                            <span data-en="360° Panoramic Views" data-hi="360° पैनोरमिक व्यू">360° Panoramic
+                                Views</span>
+                        </div>
+                        <div class="tour-feature-item">
+                            <i class="fas fa-check"></i>
+                            <span data-en="HD Quality Walk-throughs" data-hi="HD क्वालिटी वॉक-थ्रू">HD Quality
+                                Walk-throughs</span>
+                        </div>
+                        <div class="tour-feature-item">
+                            <i class="fas fa-check"></i>
+                            <span data-en="Available for 500+ Properties"
+                                data-hi="500+ प्रॉपर्टीज के लिए उपलब्ध">Available for 500+ Properties</span>
+                        </div>
+                    </div>
+                    <button class="btn-explore-tours" data-en="Explore Virtual Tours" data-hi="वर्चुअल टूर देखें">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span data-en="Explore Virtual Tours" data-hi="वर्चुअल टूर देखें">Explore Virtual Tours</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US  -->
+    <section class="why-section" id="why-us">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-shield-alt"></i>
+                    <span data-en="OUR PROMISE" data-hi="हमारा वादा">OUR PROMISE</span>
+                </div>
+                <h2 data-en="Why Choose PropertyBhandar?" data-hi="PropertyBhandar क्यों चुनें?">Why Choose
+                    PropertyBhandar?</h2>
+                <p data-en="We make property search simple, transparent and reliable"
+                    data-hi="हम प्रॉपर्टी खोज को सरल, पारदर्शी और विश्वसनीय बनाते हैं">We make property search simple,
+                    transparent and reliable</p>
+            </div>
+
+            <div class="why-grid">
+                <div class="why-card reveal">
+                    <div class="why-icon green"><i class="fas fa-shield-alt"></i></div>
+                    <h3 data-en="100% Verified" data-hi="100% सत्यापित">100% Verified</h3>
+                    <p data-en="Every property is verified by our experts. RERA compliant listings only."
+                        data-hi="हर प्रॉपर्टी हमारे विशेषज्ञों द्वारा सत्यापित। केवल रेरा अनुपालन लिस्टिंग।">Every
+                        property is verified by our experts. RERA compliant listings only.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon maroon"><i class="fas fa-brain"></i></div>
+                    <h3 data-en="AI-Powered Search" data-hi="AI-संचालित खोज">AI-Powered Search</h3>
+                    <p data-en="Our AI recommends properties based on your preferences and behavior."
+                        data-hi="हमारा AI आपकी पसंद और व्यवहार के आधार पर प्रॉपर्टी सुझाता है।">Our AI recommends
+                        properties based on your preferences and behavior.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon gold"><i class="fas fa-tag"></i></div>
+                    <h3 data-en="Best Price Guarantee" data-hi="सर्वोत्तम मूल्य गारंटी">Best Price Guarantee</h3>
+                    <p data-en="Get the best deals directly from builders. No hidden charges or brokerage."
+                        data-hi="बिल्डरों से सीधे सर्वोत्तम सौदे पाएं। कोई छुपे शुल्क या दलाली नहीं।">Get the best deals
+                        directly from builders. No hidden charges or brokerage.</p>
+                </div>
+                <div class="why-card reveal">
+                    <div class="why-icon green"><i class="fas fa-headset"></i></div>
+                    <h3 data-en="24/7 Expert Support" data-hi="24/7 विशेषज्ञ सहायता">24/7 Expert Support</h3>
+                    <p data-en="Our property experts are available round the clock to assist you."
+                        data-hi="हमारे प्रॉपर्टी विशेषज्ञ आपकी सहायता के लिए 24/7 उपलब्ध हैं।">Our property experts are
+                        available round the clock to assist you.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  TESTIMONIALS  -->
+    <section class="testimonials-section" id="testimonials">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-quote-left"></i>
+                    <span data-en="HAPPY CUSTOMERS" data-hi="खुश ग्राहक">HAPPY CUSTOMERS</span>
+                </div>
+                <h2 data-en="What Our Clients Say" data-hi="हमारे ग्राहक क्या कहते हैं">What Our Clients Say</h2>
+                <p data-en="Real stories from real homeowners" data-hi="असली घर मालिकों की असली कहानियां">Real stories
+                    from real homeowners</p>
+            </div>
+
+            <div class="testimonials-carousel reveal">
+                <div class="testimonial-track" id="testimonial-track">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="images/client.png" alt="Rajesh Kumar" loading="lazy">
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text"
+                            data-en="PropertyBhandar made our dream home a reality! The team was incredibly helpful and guided us through every step. Found our perfect 3BHK in just 2 weeks."
+                            data-hi="PropertyBhandar ने हमारे सपनों का घर सच कर दिया! टीम अविश्वसनीय रूप से सहायक थी और हर कदम पर हमारा मार्गदर्शन किया। सिर्फ 2 हफ्तों में हमारा परफेक्ट 3BHK मिल गया।">
+                            PropertyBhandar made our dream home a reality! The team was incredibly helpful and guided us
+                            through every step. Found our perfect 3BHK in just 2 weeks.</p>
+                        <h4 class="testimonial-name" data-en="Rajesh Kumar" data-hi="राजेश कुमार">Rajesh Kumar</h4>
+                        <span class="testimonial-location" data-en="Homeowner, Pune"
+                            data-hi="गृहस्वामी, पुणे">Homeowner, Pune</span>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="images/client.png" alt="Priya Sharma" loading="lazy">
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text"
+                            data-en="The virtual tour feature saved us so much time. We could shortlist properties without physically visiting each one. Highly recommend PropertyBhandar!"
+                            data-hi="वर्चुअल टूर फीचर ने हमारा बहुत समय बचाया। हम बिना किसी को व्यक्तिगत रूप से देखे प्रॉपर्टीज शॉर्टलिस्ट कर सके। PropertyBhandar की अत्यधिक अनुशंसा करती हूं!">
+                            The virtual tour feature saved us so much time. We could shortlist properties without
+                            physically visiting each one. Highly recommend PropertyBhandar!</p>
+                        <h4 class="testimonial-name" data-en="Priya Sharma" data-hi="प्रिया शर्मा">Priya Sharma</h4>
+                        <span class="testimonial-location" data-en="Investor, Mumbai" data-hi="निवेशक, मुंबई">Investor,
+                            Mumbai</span>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <div class="testimonial-avatar">
+                            <img src="images/client.png" alt="Amit Patel" loading="lazy">
+                        </div>
+                        <div class="testimonial-stars">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i
+                                class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text"
+                            data-en="As a builder, PropertyBhandar has been an amazing platform to showcase our projects. The reach and quality of leads we get is unmatched. Excellent service!"
+                            data-hi="एक बिल्डर के रूप में, PropertyBhandar हमारे प्रोजेक्ट प्रदर्शित करने के लिए एक अद्भुत प्लेटफॉर्म रहा है। हमें जो पहुंच और लीड मिलती है वह बेजोड़ है। उत्कृष्ट सेवा!">
+                            As a builder, PropertyBhandar has been an amazing platform to showcase our projects. The
+                            reach and quality of leads we get is unmatched. Excellent service!</p>
+                        <h4 class="testimonial-name" data-en="Amit Patel" data-hi="अमित पटेल">Amit Patel</h4>
+                        <span class="testimonial-location" data-en="Builder, Nagpur" data-hi="बिल्डर, नागपुर">Builder,
+                            Nagpur</span>
+                    </div>
+                </div>
+
+                <div class="carousel-dots" id="carousel-dots">
+                    <button class="carousel-dot active" data-index="0"></button>
+                    <button class="carousel-dot" data-index="1"></button>
+                    <button class="carousel-dot" data-index="2"></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- = CITY EXPLORER -->
+    <section class="city-section" id="cities">
+        <div class="container">
+            <div class="section-header reveal">
+                <div class="section-tag">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span data-en="EXPLORE BY CITY" data-hi="शहर के अनुसार खोजें">EXPLORE BY CITY</span>
+                </div>
+                <h2 data-en="Popular Cities" data-hi="लोकप्रिय शहर">Popular Cities</h2>
+                <p data-en="Discover properties across India's top cities"
+                    data-hi="भारत के शीर्ष शहरों में प्रॉपर्टी खोजें">Discover properties across India's top cities</p>
+            </div>
+
+            <div class="city-grid">
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Mumbai" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Mumbai" data-hi="मुंबई">Mumbai</h3>
+                        <span data-en="2,500+ Properties" data-hi="2,500+ प्रॉपर्टी">2,500+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Delhi" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Delhi" data-hi="दिल्ली">Delhi</h3>
+                        <span data-en="1,800+ Properties" data-hi="1,800+ प्रॉपर्टी">1,800+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Bangalore" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Bangalore" data-hi="बेंगलुरु">Bangalore</h3>
+                        <span data-en="2,100+ Properties" data-hi="2,100+ प्रॉपर्टी">2,100+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Pune" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Pune" data-hi="पुणे">Pune</h3>
+                        <span data-en="1,500+ Properties" data-hi="1,500+ प्रॉपर्टी">1,500+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Nagpur" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Nagpur" data-hi="नागपुर">Nagpur</h3>
+                        <span data-en="800+ Properties" data-hi="800+ प्रॉपर्टी">800+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Hyderabad" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Hyderabad" data-hi="हैदराबाद">Hyderabad</h3>
+                        <span data-en="1,200+ Properties" data-hi="1,200+ प्रॉपर्टी">1,200+ Properties</span>
+                    </div>
+                </div>
+                <div class="city-card reveal">
+                    <img src="images/city.png" alt="Chennai" loading="lazy">
+                    <div class="city-overlay">
+                        <h3 data-en="Chennai" data-hi="चेन्नई">Chennai</h3>
+                        <span data-en="900+ Properties" data-hi="900+ प्रॉपर्टी">900+ Properties</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!--  NEWSLETTER -->
+    <section class="newsletter-section reveal">
+        <div class="newsletter-content">
+            <h2 data-en="Get Latest Property Deals" data-hi="नवीनतम प्रॉपर्टी डील पाएं">Get Latest Property Deals</h2>
+            <p data-en="Subscribe to our newsletter and never miss exclusive offers and new project launches"
+                data-hi="हमारे न्यूज़लेटर की सदस्यता लें और विशेष ऑफर और नए प्रोजेक्ट लॉन्च कभी न छूटें">Subscribe to
+                our newsletter and never miss exclusive offers and new project launches</p>
+            <form class="newsletter-form" id="newsletter-form">
+                <input type="email" data-placeholder-en="Enter your email address"
+                    data-placeholder-hi="अपना ईमेल पता दर्ज करें" placeholder="Enter your email address" required>
+                <button type="submit" class="btn-subscribe" data-en="Subscribe" data-hi="सदस्यता लें">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <h2 data-en="Property" data-hi="प्रॉपर्टी">Property<span data-en="Bhandar"
+                            data-hi="भंडार">Bhandar</span></h2>
+                    <p data-en="India's most trusted property portal. Find your dream home from 10,000+ verified listings across 50+ cities."
+                        data-hi="भारत का सबसे भरोसेमंद प्रॉपर्टी पोर्टल। 50+ शहरों में 10,000+ सत्यापित लिस्टिंग से अपना सपनों का घर खोजें।">
+                        India's most trusted property portal. Find your dream home from 10,000+ verified listings across
+                        50+ cities.</p>
+                    <div class="footer-socials">
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h3 data-en="Quick Links" data-hi="त्वरित लिंक">Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-en="About Us" data-hi="हमारे बारे में">About Us</a></li>
+                        <li><a href="#" data-en="Contact Us" data-hi="संपर्क करें">Contact Us</a></li>
+                        <li><a href="#" data-en="Careers" data-hi="करियर">Careers</a></li>
+                        <li><a href="#" data-en="Post Property" data-hi="प्रॉपर्टी पोस्ट करें">Post Property</a></li>
+                        <li><a href="#" data-en="Sitemap" data-hi="साइटमैप">Sitemap</a></li>
+                    </ul>
+                </div>
+
+                <!-- Popular Cities -->
+                <div class="footer-col">
+                    <h3 data-en="Popular Cities" data-hi="लोकप्रिय शहर">Popular Cities</h3>
+                    <ul>
+                        <li><a href="#" data-en="Mumbai Properties" data-hi="मुंबई प्रॉपर्टी">Mumbai Properties</a></li>
+                        <li><a href="#" data-en="Delhi Properties" data-hi="दिल्ली प्रॉपर्टी">Delhi Properties</a></li>
+                        <li><a href="#" data-en="Bangalore Properties" data-hi="बेंगलुरु प्रॉपर्टी">Bangalore
+                                Properties</a></li>
+                        <li><a href="#" data-en="Pune Properties" data-hi="पुणे प्रॉपर्टी">Pune Properties</a></li>
+                        <li><a href="#" data-en="Nagpur Properties" data-hi="नागपुर प्रॉपर्टी">Nagpur Properties</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h3 data-en="Contact Us" data-hi="संपर्क करें">Contact Us</h3>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span data-en="123 Business Hub, Dharampeth, Nagpur - 440010"
+                            data-hi="123 बिज़नेस हब, धरमपेठ, नागपुर - 440010">123 Business Hub, Dharampeth, Nagpur -
+                            440010</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+91 98765 43210</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>info@propertybhandar.com</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fas fa-clock"></i>
+                        <span data-en="Mon - Sat: 9AM - 8PM" data-hi="सोम - शनि: सुबह 9 - रात 8">Mon - Sat: 9AM -
+                            8PM</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 PropertyBhandar. <span data-en="All rights reserved." data-hi="सर्वाधिकार सुरक्षित।">All
+                        rights reserved.</span></p>
+                <div class="footer-bottom-links">
+                    <a href="#" data-en="Privacy Policy" data-hi="गोपनीयता नीति">Privacy Policy</a>
+                    <a href="#" data-en="Terms of Service" data-hi="सेवा की शर्तें">Terms of Service</a>
+                    <a href="#" data-en="Cookie Policy" data-hi="कुकी नीति">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!--  FLOATING BUTTONS  -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <a href="https://wa.me/919876543210?text=Hi%20PropertyBhandar!%20I%20need%20help%20finding%20a%20property."
+        class="whatsapp-btn" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!--  COMPARISON BAR  -->
+    <div class="compare-bar" id="compare-bar">
+        <div class="compare-items" id="compare-items">
+            <span style="font-weight:600;color:var(--text-primary);" data-en="Compare Properties:"
+                data-hi="प्रॉपर्टी तुलना:">Compare Properties:</span>
+        </div>
+        <button class="btn-compare-now" id="btn-compare-now" data-en="Compare Now" data-hi="अभी तुलना करें">Compare
+            Now</button>
+    </div>
+
+    <!--  COMPARE MODAL  -->
+    <div class="compare-modal-overlay" id="compare-modal-overlay">
+        <div class="compare-modal">
+            <div class="compare-modal-header">
+                <h2 data-en="Property Comparison" data-hi="प्रॉपर्टी तुलना">Property Comparison</h2>
+                <button class="close-compare-modal" id="close-compare-modal"><i class="fas fa-times"></i></button>
+            </div>
+            <table class="compare-table" id="compare-table">
+                <thead>
+                    <tr>
+                        <th data-en="Feature" data-hi="विशेषता">Feature</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td data-en="Price" data-hi="मूल्य">Price</td>
+                    </tr>
+                    <tr>
+                        <td data-en="Location" data-hi="स्थान">Location</td>
+                    </tr>
+                    <tr>
+                        <td data-en="Type" data-hi="प्रकार">Type</td>
+                    </tr>
+                    <tr>
+                        <td data-en="Area" data-hi="क्षेत्रफल">Area</td>
+                    </tr>
+                    <tr>
+                        <td data-en="BHK" data-hi="BHK">BHK</td>
+                    </tr>
+                    <tr>
+                        <td data-en="Status" data-hi="स्थिति">Status</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast"></div>
+
+    <!-- Custom JS -->
+    <script src="js/script.js"></script>
+</body>
+
+</html>
